@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import usarUsuarioLogado from '../hooks/usarUsuarioLogado';
+import useUsuarioLogado from '../hooks/useUsuarioLogado';
 import { Navigate } from 'react-router-dom';
 import CartaoAgendamento from '../components/CartaoAgendamento';
 import CadastroCliente from '../components/CadastroCliente';
@@ -187,7 +187,7 @@ function Agenda({ usuario, aba }) {
 }
 
 function Painel() {
-    const usuario = usarUsuarioLogado();
+    const usuario = useUsuarioLogado();
     const [saindo, setSaindo] = useState(false);
     const [erroSaida, setErroSaida] = useState('');
     const [aba, setAba] = useState('agendamento');

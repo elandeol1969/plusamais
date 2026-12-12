@@ -9,7 +9,8 @@ Supabase para autenticação e armazenamento.
 1. Na tela de acesso, selecione **Criar conta** e informe o nome do negócio,
    e-mail e senha. Repita a senha no campo de confirmação. Se a confirmação de
    e-mail estiver habilitada, confirme o endereço pela mensagem recebida e
-   depois faça login.
+   depois faça login. Para um e-mail já cadastrado e confirmado, a aplicação
+   informa que o usuário já possui cadastro e oferece o retorno ao login.
 2. No painel, selecione o negócio, caso sua conta tenha mais de um.
 3. Em **Cadastro de Clientes**, informe o nome e, opcionalmente, telefone e
    e-mail. O telefone deve seguir o formato `(XX) XXXXX-XXXX`. Use **Localizar

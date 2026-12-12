@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
+import { usuarioJaCadastrado } from '../lib/cadastro';
 import Marca from '../components/Marca';
 
 function Cadastro() {
@@ -10,6 +11,7 @@ function Cadastro() {
     const [nomeDoNegocio, setNomeDoNegocio] = useState('');
     const [erro, setErro] = useState('');
     const [aguardandoConfirmacao, setAguardandoConfirmacao] = useState(false);
+    const [cadastroExistente, setCadastroExistente] = useState(false);
     const [cadastrando, setCadastrando] = useState(false);
     const navigate = useNavigate();
 
@@ -35,6 +37,12 @@ function Cadastro() {
                 options: { data: { nome_do_negocio: nome } },
             });
 
+            if (usuarioJaCadastrado(data, error)) {
+                setSenha('');
+                setConfirmacaoSenha('');
+                setCadastroExistente(true);
+                return;
+            }
             if (error) throw error;
             if (!data.user) {
                 setErro('Não foi possível concluir o cadastro. Tente novamente.');
@@ -52,6 +60,18 @@ function Cadastro() {
         } finally {
             setCadastrando(false);
         }
+    }
+
+    if (cadastroExistente) {
+        return (
+            <main className="tela-acesso">
+                <div className="cartao-acesso">
+                    <Marca />
+                    <h1 role="alert">Usuário já possui Cadastro</h1>
+                    <Link className="link-acesso" to="/login">Ir para login</Link>
+                </div>
+            </main>
+        );
     }
 
     if (aguardandoConfirmacao) {

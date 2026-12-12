@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
 
-function usarUsuarioLogado() {
+function useUsuarioLogado() {
     const [usuario, setUsuario] = useState(undefined); // undefined = ainda carregando
 
     useEffect(() => {
@@ -21,4 +21,4 @@ function usarUsuarioLogado() {
     return usuario;
 }
 
-export default usarUsuarioLogado;
+export default useUsuarioLogado;
